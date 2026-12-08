@@ -1,97 +1,128 @@
-# Simple RAG Demo
+# RAG-Based Document Chatbot
 
-A minimal Retrieval-Augmented Generation pipeline for students. Built with **LangChain**, **Streamlit**, and **Ollama**.
+A Python-based document question-answering application that uses Retrieval-Augmented Generation (RAG) to answer questions from uploaded PDF files.
 
-Repo: [github.com/varunchach/simple-rag-demo](https://github.com/varunchach/simple-rag-demo)
+## Overview
 
-## What you learn
+This project allows users to upload PDF documents and interact with their content through natural language questions. It retrieves relevant information from documents and uses an LLM to generate context-aware responses.
 
-1. **Chunking** — split a PDF into small text pieces
-2. **Embeddings** — convert text to vectors
-3. **Retrieval** — find relevant chunks for a question
-4. **Generation** — inject context into a prompt and get an answer
+## Technologies Used
 
-## Project layout
+- **Python** – Core programming language
+- **Streamlit** – User interface
+- **LangChain** – RAG pipeline integration
+- **Ollama** – Local language model
+- **ChromaDB** – Vector database
+- **NLP** – Text processing and semantic retrieval
 
+## Key Features
+
+- Upload PDF documents.
+- Extract and split document text into chunks.
+- Generate vector embeddings.
+- Retrieve relevant document content using similarity search.
+- Generate answers using retrieved context.
+- Interact with documents through a simple chatbot interface.
+
+## Project Structure
+
+```text
+RAG-Based-Document-Chatbot/
+│
+├── app.py
+├── rag_demo.ipynb
+├── requirements.txt
+├── data/
+│   └── sample_docs/
+├── scripts/
+├── src/
+│   ├── config.py
+│   ├── ingest.py
+│   ├── retrieval.py
+│   ├── generation.py
+│   └── rag.py
+│
+├── .env.example
+├── .gitignore
+└── README.md
 ```
-├── app.py                  # Streamlit UI
-├── rag_demo.ipynb          # Step-by-step notebook (run this in class)
-├── run.sh                  # Start the Streamlit app
-├── data/sample_docs/       # Sample PDF for demos
-├── scripts/                # PDF generator script
-└── src/
-    ├── config.py           # Settings
-    ├── ingest.py           # PDF → chunks
-    ├── retrieval.py        # Embeddings + ChromaDB
-    ├── generation.py       # Prompt + LLM
-    └── rag.py              # Full pipeline
-```
 
-## Setup
+## Installation and Setup
+
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/varunchach/simple-rag-demo.git
-cd simple-rag-demo
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+git clone https://github.com/Ridumika/RAG-Based-Document-Chatbot.git
+cd RAG-Based-Document-Chatbot
+```
 
-# Pull Ollama models
+### 2. Create a virtual environment
+
+```bash
+python -m venv venv
+```
+
+### 3. Activate the environment
+
+**Windows:**
+
+```powershell
+venv\Scripts\activate
+```
+
+### 4. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 5. Configure Ollama
+
+Install Ollama and download the required models:
+
+```bash
 ollama pull llama3.2
 ollama pull nomic-embed-text
 ```
 
-## Run the notebook (classroom demo)
+### 6. Run the application
 
 ```bash
-jupyter notebook rag_demo.ipynb
+streamlit run app.py
 ```
 
-Run cells top to bottom. Each cell shows one step of the pipeline with printed output.
+Open the application in your browser:
 
-## Run the Streamlit app
+http://localhost:8501
 
-```bash
-./run.sh
-```
+## How It Works
 
-Open **http://127.0.0.1:8501**
+1. **Document Upload:** Upload a PDF file.
+2. **Text Extraction:** Extract text and divide it into smaller chunks.
+3. **Embeddings:** Convert text chunks into vector representations.
+4. **Retrieval:** Find relevant chunks based on the user's question.
+5. **Generation:** Pass retrieved context to the language model.
+6. **Response:** Generate an answer based on the document content.
 
-### Demo flow for students
-
-1. Ask a question **before** indexing → "Retrieved 0 chunks", vague answer
-2. Upload `data/sample_docs/nexora_handbook.pdf` → click **Index PDF**
-3. Ask the same question → answer uses document context
-
-### Sample questions
-
-- Who founded Nexora Technologies?
-- What is Project Starling?
-- How many employees does Nexora have?
-
-## Architecture
+## RAG Architecture
 
 ```mermaid
-flowchart LR
-    PDF[PDF] --> Chunk[Chunking]
-    Chunk --> Embed[Embeddings]
-    Embed --> Chroma[(ChromaDB)]
-    Q[Question] --> Retrieve[Similarity Search]
-    Chroma --> Retrieve
-    Retrieve --> Prompt[Prompt + Context]
-    Prompt --> LLM[Ollama LLM]
-    LLM --> Answer[Answer]
+flowchart TD
+    A[Upload PDF] --> B[Text Extraction]
+    B --> C[Text Chunking]
+    C --> D[Vector Embeddings]
+    D --> E[ChromaDB]
+    F[User Question] --> G[Similarity Search]
+    E --> G
+    G --> H[Relevant Context]
+    H --> I[Ollama LLM]
+    I --> J[Generated Answer]
 ```
 
-## Configuration
+## Learning Outcomes
 
-| Setting | Default | File |
-|---------|---------|------|
-| LLM | llama3.2 | `.env` or `src/config.py` |
-| Embeddings | nomic-embed-text | `.env` or `src/config.py` |
-| Chunk size | 500 chars | `src/config.py` |
-| Top-K chunks | 3 | `src/config.py` |
-
-## LangSmith (optional)
-
-Copy `.env.example` to `.env` and add your LangSmith API key to trace LLM calls.
+- Understanding Retrieval-Augmented Generation.
+- Working with document processing and text chunking.
+- Understanding vector embeddings and semantic search.
+- Integrating LLMs with Python applications.
+- Building interactive applications using Streamlit.
